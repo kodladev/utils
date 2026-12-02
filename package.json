@@ -1,6 +1,6 @@
 {
   "name": "uty",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "JS helpers where the same pipe works on arrays, objects and Promises",
   "keywords": [
     "js",

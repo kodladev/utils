@@ -4,19 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Fixed
+## [0.4.0] - 2026-12-02
 
-- `iterate` and `walk` with a synchronous callback run as a plain loop, so a long list no longer overflows the stack
+### Changed
+
 - `iterate` and `walk` wait for a Promise returned by any callback, not only an `async` function, before going on to the next item; with `stop` they no longer end after the first item
-- `prepend` onto a key an object already has moves it to the front with the new value instead of keeping the old one
 - `implode` works on an object, joining its values
 - `pluck` with a key and a seed key but no data returns a waiting function, and a Promise as data passes through
 - `pop(0)` removes nothing and returns `[]` (or `{}`) instead of emptying the collection; a negative count does the same
-- `remove` takes an index given both as a string and a number out once
 - `sort` on numbers puts `NaN` last instead of leaving the array unsorted
 - The `unbind` function returned by `on` removes only its own registration of a callback added more than once
 - `isEqual` compares the object members of a `Set` and the object keys of a `Map` by content
 - `sub` with an end index of `0` uses it instead of reading to the end of the string
+
+### Fixed
+
+- `iterate` and `walk` with a synchronous callback run as a plain loop, so a long list no longer overflows the stack
+- `prepend` onto a key an object already has moves it to the front with the new value instead of keeping the old one
+- `remove` takes an index given both as a string and a number out once
 
 ## [0.3.1] - 2026-11-27
 
@@ -212,6 +217,7 @@ All notable changes to this project will be documented in this file.
 - Customizable event emitter with listener management functions
 
 [unreleased]: https://github.com/kodladev/uty/compare/v0.3.1...HEAD
+[0.4.0]: https://github.com/kodladev/uty/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/kodladev/uty/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/kodladev/uty/compare/v0.2.3...v0.3.0
 [0.2.3]: https://github.com/kodladev/uty/compare/v0.2.2...v0.2.3
