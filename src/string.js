@@ -83,7 +83,7 @@ export function sub(start = 1, end, collect) {
   }
   if (!isString(collect)) return fail('sub', collect);
 
-  if (end) return collect.substring(start, end);
+  if (!isNil(end)) return collect.substring(start, end);
   return collect.substring(start);
 }
 

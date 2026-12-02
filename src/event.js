@@ -33,8 +33,17 @@ export function event() {
       const $ = this;
       // A new array on every change keeps an emit in progress on the list it started with
       $.e[event] = ($.e[event] || []).concat(callback);
+      let bound = true;
+      // Takes out this one registration, so the same callback added twice is still called once
       return () => {
-        if ($.e[event]) $.e[event] = $.e[event].filter(i => callback !== i);
+        const callbacks = $.e[event];
+        if (!bound || !callbacks) return;
+        bound = false;
+        const index = callbacks.indexOf(callback);
+        if (index === -1) return;
+        const rest = callbacks.slice();
+        rest.splice(index, 1);
+        $.e[event] = rest;
       };
     },
     /**

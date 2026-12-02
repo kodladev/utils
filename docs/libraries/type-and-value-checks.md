@@ -377,7 +377,7 @@ isEmpty(undefined); //=> true
 
 ### `isEqual`
 
-Checks if the two specified values are equal. It compares the values deeply. Arrays, plain objects, class instances (same prototype, same own keys), `Date`, `RegExp`, `Error`, `Map` and `Set` are compared by content, and `NaN` equals `NaN`. Functions, symbols, promises, `WeakMap` and `WeakSet` are equal only to themselves. If the values are equal, it returns `true`; otherwise, it returns `false`.
+Checks if the two specified values are equal. It compares the values deeply. Arrays, plain objects, class instances (same prototype, same own keys), `Date`, `RegExp`, `Error`, `Map` and `Set` are compared by content (object members of a `Set` and object keys of a `Map` included), and `NaN` equals `NaN`. Functions, symbols, promises, `WeakMap` and `WeakSet` are equal only to themselves. If the values are equal, it returns `true`; otherwise, it returns `false`.
 
 **Example**
 

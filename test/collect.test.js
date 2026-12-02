@@ -12,6 +12,7 @@ import {
   flat,
   has,
   implode,
+  iterate,
   join,
   keyMap,
   keys,
@@ -38,6 +39,7 @@ import {
   unique,
   value,
   values,
+  walk,
 } from '../src/collect.js';
 import { pipe } from '../src/index.js';
 
@@ -1537,5 +1539,131 @@ describe('cls', () => {
 
   it('cls:array', () => {
     expect(cls(['a', ['b', { c: true }]], 'd')).toBe('a b c d');
+  });
+});
+
+describe('iterate', () => {
+  it('iterate:sync:long', () => {
+    let count = 0;
+    expect(iterate(() => void count++, 50000)).toBeUndefined();
+    expect(count).toBe(50000);
+  });
+
+  it('iterate:sync:stop', () => {
+    expect(iterate(index => (index === 3 ? 'Found' : undefined), true, 5)).toBe('Found');
+  });
+
+  it('iterate:async', async () => {
+    const calls = [];
+    const result = iterate(async index => void calls.push(index), 3);
+    expect(result).toBeInstanceOf(Promise);
+    await result;
+    expect(calls).toEqual([0, 1, 2]);
+  });
+
+  it('iterate:promise:returning:function', async () => {
+    const calls = [];
+    const fn = index =>
+      Promise.resolve().then(() => {
+        calls.push(index);
+        return index === 2 ? 'two' : undefined;
+      });
+    expect(await iterate(fn, true, 5)).toBe('two');
+    expect(calls).toEqual([0, 1, 2]);
+  });
+
+  it('iterate:promise:returning:in:order', async () => {
+    const calls = [];
+    const fn = index =>
+      new Promise(resolve => setTimeout(() => resolve(calls.push(index)), 3 - index));
+    await iterate(fn, 3);
+    expect(calls).toEqual([0, 1, 2]);
+  });
+});
+
+describe('walk', () => {
+  it('walk:sync:long', () => {
+    let count = 0;
+    expect(walk(() => void count++, new Array(8000).fill(0))).toBeUndefined();
+    expect(count).toBe(8000);
+  });
+
+  it('walk:sync:stop', () => {
+    expect(walk(value => (value > 15 ? value : undefined), true, [10, 20, 30])).toBe(20);
+    expect(walk((key, value) => (value > 1 ? key : undefined), true, { a: 1, b: 2 })).toBe('b');
+  });
+
+  it('walk:async', async () => {
+    const calls = [];
+    await walk(async (value, index) => void calls.push([value, index]), [5, 10]);
+    expect(calls).toEqual([
+      [5, 0],
+      [10, 1],
+    ]);
+  });
+
+  it('walk:promise:returning:stop', async () => {
+    const calls = [];
+    const fn = value =>
+      Promise.resolve().then(() => {
+        calls.push(value);
+        return value > 15 ? value : undefined;
+      });
+    expect(await walk(fn, true, [10, 20, 30])).toBe(20);
+    expect(calls).toEqual([10, 20]);
+  });
+
+  it('walk:empty', () => {
+    expect(walk(async () => 1, [])).toBeUndefined();
+  });
+});
+
+describe('collect:edge:fixes', () => {
+  it('prepend:object:existing:key', () => {
+    const data = { a: 1, b: 3 };
+    expect(prepend('a', 2, data)).toEqual({ a: 2, b: 3 });
+    expect(Object.keys(data)).toEqual(['a', 'b']);
+    expect(Object.keys(prepend('b', 4, data))).toEqual(['b', 'a']);
+    expect(data).toEqual({ b: 4, a: 2 });
+  });
+
+  it('implode:object', () => {
+    expect(implode(', ', { a: 1, b: 2 })).toBe('1, 2');
+    expect(implode('name', ', ', { a: { name: 'Ada' }, b: { name: 'Alan' } })).toBe('Ada, Alan');
+  });
+
+  it('pluck:seed:waiting', () => {
+    const list = [
+      { id: 1, name: 'Ada' },
+      { id: 2, name: 'Alan' },
+    ];
+    expect(pluck('name', 'id')).toBeTypeOf('function');
+    expect(pluck('name', 'id')(list)).toEqual({ 1: 'Ada', 2: 'Alan' });
+    expect(pipe(list, pluck('name', 'id'))).toEqual({ 1: 'Ada', 2: 'Alan' });
+  });
+
+  it('pluck:promise', async () => {
+    const list = [{ id: 1, name: 'Ada' }];
+    expect(await pluck('name', Promise.resolve(list))).toEqual(['Ada']);
+    expect(await pluck('name', 'id', Promise.resolve(list))).toEqual({ 1: 'Ada' });
+  });
+
+  it('pop:zero', () => {
+    const list = [1, 2, 3];
+    expect(pop(0, list)).toEqual([]);
+    expect(pop(-1, list)).toEqual([]);
+    expect(list).toEqual([1, 2, 3]);
+    const object = { a: 1, b: 2 };
+    expect(pop(0, object)).toEqual({});
+    expect(object).toEqual({ a: 1, b: 2 });
+  });
+
+  it('remove:same:index:twice', () => {
+    expect(remove(['1', 1], [0, 1, 2, 3])).toEqual([0, 2, 3]);
+  });
+
+  it('sort:nan', () => {
+    expect(sort([3, NaN, 1, 2])).toEqual([1, 2, 3, NaN]);
+    expect(sort([NaN, 2, NaN, 1])).toEqual([1, 2, NaN, NaN]);
   });
 });

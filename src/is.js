@@ -243,17 +243,34 @@ export function isEqual(test1, test2) {
     }
     if (test1 instanceof RegExp) return `${test1}` === `${test2}`;
     if (test1 instanceof Error) return test1.name === test2.name && test1.message === test2.message;
+    // A key or member found as is costs one lookup; an object without its identical twin is
+    // matched by content against the other side's leftovers, each used once
     if (test1 instanceof Map) {
       if (test1.size !== test2.size) return false;
+      let rest;
       for (const [key, value] of test1) {
-        if (!test2.has(key) || !isEqual(value, test2.get(key))) return false;
+        if (test2.has(key)) {
+          if (!isEqual(value, test2.get(key))) return false;
+          continue;
+        }
+        if (!key || typeof key !== RAW_OBJECT) return false;
+        rest = rest || unmatched(test2.keys(), test1);
+        const at = rest.findIndex(other => isEqual(key, other) && isEqual(value, test2.get(other)));
+        if (at === -1) return false;
+        rest.splice(at, 1);
       }
       return true;
     }
     if (test1 instanceof Set) {
       if (test1.size !== test2.size) return false;
+      let rest;
       for (const value of test1) {
-        if (!test2.has(value)) return false;
+        if (test2.has(value)) continue;
+        if (!value || typeof value !== RAW_OBJECT) return false;
+        rest = rest || unmatched(test2.values(), test1);
+        const at = rest.findIndex(other => isEqual(value, other));
+        if (at === -1) return false;
+        rest.splice(at, 1);
       }
       return true;
     }
@@ -274,6 +291,19 @@ export function isEqual(test1, test2) {
       )) return false;
   }
   return true;
+}
+
+/**
+ * Lists the keys or members of one Map or Set that the other does not hold as is.
+ * @private
+ * @param {Iterable<*>} items - The keys or members of the second collection.
+ * @param {Map|Set} other - The first collection.
+ * @returns {Array} The items `other` has no identical entry for.
+ */
+function unmatched(items, other) {
+  const rest = [];
+  for (const item of items) if (!other.has(item)) rest.push(item);
+  return rest;
 }
 
 /**

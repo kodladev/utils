@@ -83,6 +83,13 @@ sub(1, 3, 'Lorem');
 //=> 'or'
 ```
 
+As with `String.prototype.substring`, an end before the start swaps the two, and an end of `0` counts.
+
+```js
+sub(2, 0, 'Lorem');
+//=> 'Lo'
+```
+
 ```js
 pipe('Lorem', sub(1, 3));
 //=> 'or'

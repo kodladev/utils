@@ -31,7 +31,7 @@ emit('tick', 5);
 
 ### Removing a Listener
 
-The `on` function returns an `unbind` function that can be used to remove a specific listener when needed.
+The `on` function returns an `unbind` function that can be used to remove a specific listener when needed. It removes only the registration it came from: a callback added twice is still called once after one `unbind`.
 
 ```js
 const tickOff = on('tick', number => {

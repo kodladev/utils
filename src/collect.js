@@ -17,7 +17,6 @@ import { fail } from './fail.js';
 import {
   isArray,
   isArrayLike,
-  isAsync,
   isAsyncIterable,
   isBoolean,
   isCollect,
@@ -321,9 +320,10 @@ export function implode(key, glue, collect) {
     return implode(key, void 0, glue);
   }
 
-  if (!isArray(collect)) return fail('implode', collect);
-  if (isUndefined(glue)) return collect.join(key);
-  return pluck(key, void 0, collect).join(glue);
+  if (!isCollect(collect)) return fail('implode', collect);
+  const items = values(collect);
+  if (isUndefined(glue)) return items.join(key);
+  return pluck(key, void 0, items).join(glue);
 }
 
 /**
@@ -348,19 +348,23 @@ export function iterate(fn, stop, length) {
 
   let index = 0;
 
-  const next = () => {
-    if (index >= length) return;
-    const result = isAsync(fn) ? fn(index).then(r => check(r)) : check(fn(index));
-    return result;
-  };
-
-  function check(result) {
-    if (stop && !isUndefined(result)) return result;
-    index++;
-    return next();
+  // A plain loop while the callback answers at once; a Promise it returns is waited for before
+  // the next index, so a long list never grows the stack and async steps never overlap
+  function run() {
+    for (; index < length; index++) {
+      const result = fn(index);
+      if (isPromise(result)) return result.then(settle);
+      if (stop && !isUndefined(result)) return result;
+    }
   }
 
-  return next();
+  function settle(result) {
+    if (stop && !isUndefined(result)) return result;
+    index++;
+    return run();
+  }
+
+  return run();
 }
 
 /**
@@ -632,8 +636,13 @@ export function peek(fn, collect) {
 export function pluck(key, seed, collect) {
   const count = arguments.length;
   if (count === 1) return collect => pluck(key, void 0, collect);
-  if (count === 2) return pluck(key, void 0, seed);
+  if (count === 2) {
+    // A seed key in second place means the data is still to come
+    if (isString(seed) || isNumber(seed)) return collect => pluck(key, seed, collect);
+    return pluck(key, void 0, seed);
+  }
   if (isNil(collect)) return fail('pluck', collect);
+  if (isPromise(collect)) return collect.then(c => pluck(key, seed, c));
 
   const items = isArray(collect) ? collect : [collect];
   const read = reader(key);
@@ -723,11 +732,14 @@ export function pop(length, collect) {
   if (isUndefined(length)) length = 1;
   if (isArray(collect)) {
     if (!collect.length) return null;
-    return length === 1 ? collect.pop() : collect.splice(-length);
+    if (length === 1) return collect.pop();
+    // `splice(-0)` would take everything, so asking for none takes none
+    return length > 0 ? collect.splice(-length) : [];
   }
   if (isObject(collect)) {
     const names = Object.keys(collect);
     if (!names.length) return null;
+    if (!(length > 0)) return {};
     if (length === 1) {
       const name = names[names.length - 1];
       const item = collect[name];
@@ -773,6 +785,8 @@ export function prepend(key, value, collect) {
     // Keys keep their insertion order, so the rest is taken out and put back after the new key
     const rest = { ...collect };
     for (const name of Object.keys(rest)) delete collect[name];
+    // A key that is already there moves to the front with its new value
+    delete rest[key];
     collect[key] = value;
     return Object.assign(collect, rest);
   }
@@ -869,9 +883,10 @@ export function remove(keys, collect) {
 
   if (isArray(collect)) {
     // From the highest index down, so removing one item does not shift the ones still to go
-    const indexes = [...new Set(isArray(keys) ? keys : [keys])].sort((a, b) => b - a);
+    // Numbers first, so '1' and 1 count as the same index
+    const indexes = [...new Set((isArray(keys) ? keys : [keys]).map(Number))].sort((a, b) => b - a);
     for (let i = 0; i < indexes.length; i++) {
-      const index = Number(indexes[i]);
+      const index = indexes[i];
       if (isInteger(index) && index >= 0 && index < collect.length) collect.splice(index, 1);
     }
     return collect;
@@ -1005,7 +1020,10 @@ export function sort(fn, collect) {
   if (!isArray(collect)) return fail('sort', collect);
 
   if (!isUndefined(fn)) return collect.sort(fn);
-  if (collect.every(item => isNumber(item))) return collect.sort((a, b) => a - b);
+  // `NaN` goes last; compared with `-` it would leave the order undefined
+  if (collect.every(item => isNumber(item))) {
+    return collect.sort((a, b) => (a !== a) - (b !== b) || a - b);
+  }
   return collect.sort();
 }
 
@@ -1214,39 +1232,12 @@ export function walk(fn, stop, collect) {
     return walk(fn, false, stop);
   }
 
+  // `iterate` waits for whatever Promise the callback returns, async function or not
   if (isArray(collect)) {
-    return iterate(
-      isAsync(fn)
-        ? async index => {
-            const result = await fn(collect[index], index);
-            return result;
-          }
-        : index => {
-            const result = fn(collect[index], index);
-            return result;
-          },
-      stop,
-      length(collect)
-    );
+    return iterate(index => fn(collect[index], index), stop, length(collect));
   } else if (isObject(collect)) {
     const object = keys(collect);
-    return iterate(
-      isAsync(fn)
-        ? async index => {
-            const key = object[index];
-            const value = collect[key];
-            const result = await fn(key, value, index);
-            return result;
-          }
-        : index => {
-            const key = object[index];
-            const value = collect[key];
-            const result = fn(key, value, index);
-            return result;
-          },
-      stop,
-      length(object)
-    );
+    return iterate(index => fn(object[index], collect[object[index]], index), stop, length(object));
   } else if (isPromise(collect)) return collect.then(c => walk(fn, stop, c));
   return fail('walk', collect);
 }

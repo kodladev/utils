@@ -95,3 +95,19 @@ describe('event', () => {
     expect(calls).toEqual([1, 'once:1', 2]);
   });
 });
+
+describe('event:duplicates', () => {
+  it('event:unsubscribe:one:registration', () => {
+    const bus = event();
+    let count = 0;
+    const f = () => count++;
+    const off1 = bus.on('x', f);
+    bus.on('x', f);
+    off1();
+    bus.emit('x');
+    expect(count).toBe(1);
+    off1();
+    bus.emit('x');
+    expect(count).toBe(2);
+  });
+});

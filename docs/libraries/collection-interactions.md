@@ -342,7 +342,7 @@ has(5, [1, 2, 3, 4]); //=> false
 
 ### `implode`
 
-Combines all elements in a collection into a single `String`. If the collection is an `Array`, the first argument should be the separator string. If the collection is an `Array` of `Object` types, the first argument represents the key to be selected from each object, and the second argument is the separator string.
+Combines all elements in a collection into a single `String`. If the collection is an `Array`, the first argument should be the separator string; an `Object` is joined by its values. If the collection holds objects, the first argument represents the key to be selected from each object, and the second argument is the separator string.
 
 **Example**
 
@@ -376,7 +376,7 @@ implode('product', ', ', [
 
 ### `iterate`
 
-A utility for iterating over a sequence of indices or arrays. It supports both synchronous and asynchronous callbacks, with an optional mechanism to stop early when a condition is met.
+A utility for iterating over a sequence of indices or arrays. It supports both synchronous and asynchronous callbacks, with an optional mechanism to stop early when a condition is met. When the callback returns a Promise (an `async` function or any function returning one), it is waited for before the next index, and the result is a Promise; otherwise everything runs synchronously, however long the sequence.
 
 **Example**
 
@@ -672,6 +672,14 @@ pluck('name', 'subs.id', [
 //=> {17: 'Thomas', 18: 'Edison'}
 ```
 
+With a key and a seed key but no data, it waits for the data.
+
+```js
+const names = pluck('name', 'id');
+names([{ id: 78, name: 'Thomas' }]);
+//=> {78: 'Thomas'}
+```
+
 ```js
 pluck('name', 'id', [{ id: 0, name: 'Ada' }, { id: '', name: 'Alan' }, { name: 'Grace' }]);
 //=> { 0: 'Ada', '': 'Alan' }
@@ -719,7 +727,7 @@ pluck('roles.*.name', [
 
 ### `pop`
 
-Removes and returns the last item or the last specified number of items from a collection.
+Removes and returns the last item or the last specified number of items from a collection. Asking for `0` items removes nothing and returns `[]` (or `{}` for an object).
 
 > [!WARNING]
 > This function changes the collection it is given, in place. Pass a copy made with `clone` to keep the original.
@@ -786,7 +794,7 @@ prepend('?', 'category=1&book=5');
 //=> ?category=1&book=5
 ```
 
-> The `prepend` function adds an element or a set of elements to the beginning of a collection, whether it's an array or an object. If the collection is an array, the new element(s) will be inserted at the beginning of the array. If the collection is an object, a new key-value pair will be added to the object, and existing key-value pairs will be shifted to the right. A string cannot change, so for a string a new string is returned.
+> The `prepend` function adds an element or a set of elements to the beginning of a collection, whether it's an array or an object. If the collection is an array, the new element(s) will be inserted at the beginning of the array. If the collection is an object, a new key-value pair will be added to the object, and existing key-value pairs will be shifted to the right; a key that already exists moves to the front with the new value. A string cannot change, so for a string a new string is returned.
 
 ---
 
@@ -1026,7 +1034,7 @@ some(item => item > 0, {
 
 ### `sort`
 
-A flexible utility for sorting arrays. Supports custom comparator functions, auto-detection of numeric sorting, and partial application to different collections.
+A flexible utility for sorting arrays. Supports custom comparator functions, auto-detection of numeric sorting (with `NaN` placed last), and partial application to different collections.
 
 > [!WARNING]
 > This function changes the collection it is given, in place. Pass a copy made with `clone` to keep the original.
@@ -1264,7 +1272,7 @@ await values(Promise.resolve({ name: 'Galileo', last: 'Galilei' }));
 
 ### `walk`
 
-A utility for iterating over collections with synchronous or asynchronous callback execution. It supports an optional stopping condition to terminate the iteration early.
+A utility for iterating over collections with synchronous or asynchronous callback execution. It supports an optional stopping condition to terminate the iteration early. As with `iterate`, a Promise returned by the callback is waited for before the next item.
 
 **Example**
 

@@ -178,3 +178,11 @@ describe('validate:special', () => {
     ]);
   });
 });
+
+describe('sub:end:zero', () => {
+  it('sub:end:zero', () => {
+    expect(sub(2, 0, 'Lorem')).toBe('Lo');
+    expect(sub(0, 0, 'Lorem')).toBe('');
+    expect(sub(2, null, 'Lorem')).toBe('rem');
+  });
+});

@@ -588,3 +588,21 @@ describe('isOdd', () => {
     expect(isOdd('3')).toBe(false);
   });
 });
+
+describe('isEqual:collections:by:content', () => {
+  it('set:objects', () => {
+    expect(isEqual(new Set([{ a: 1 }]), new Set([{ a: 1 }]))).toBe(true);
+    expect(isEqual(new Set([{ a: 1 }, 2]), new Set([2, { a: 1 }]))).toBe(true);
+    expect(isEqual(new Set([{ a: 1 }]), new Set([{ a: 2 }]))).toBe(false);
+    expect(isEqual(new Set([{ a: 1 }, { a: 1 }]), new Set([{ a: 1 }, { a: 2 }]))).toBe(false);
+    const shared = { a: 1 };
+    expect(isEqual(new Set([shared, { a: 1 }]), new Set([{ a: 1 }, shared]))).toBe(true);
+    expect(isEqual(new Set([[1]]), new Set([1]))).toBe(false);
+  });
+
+  it('map:object:keys', () => {
+    expect(isEqual(new Map([[{ k: 1 }, 'v']]), new Map([[{ k: 1 }, 'v']]))).toBe(true);
+    expect(isEqual(new Map([[{ k: 1 }, 'v']]), new Map([[{ k: 1 }, 'w']]))).toBe(false);
+    expect(isEqual(new Map([[{ k: 1 }, 'v']]), new Map([[{ k: 2 }, 'v']]))).toBe(false);
+  });
+});
