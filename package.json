@@ -1,6 +1,6 @@
 {
   "name": "@kodla/utils",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "JS helpers where the same pipe works on arrays, objects and Promises",
   "keywords": [
     "js",
@@ -19,11 +19,11 @@
     "type"
   ],
   "bugs": {
-    "url": "https://github.com/kodladev/uty/issues"
+    "url": "https://github.com/kodladev/utils/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kodladev/uty.git"
+    "url": "git+https://github.com/kodladev/utils.git"
   },
   "license": "MIT",
   "author": {

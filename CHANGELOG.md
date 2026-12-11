@@ -4,9 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-11
+
 ### Changed
 
 - The package is now `@kodla/utils` (it was `uty`): install `@kodla/utils` and import from `@kodla/utils`, `@kodla/utils/collect` and so on; the functions are the same
+- Thrown messages begin with `utils:` (it was `uty:`)
 
 ## [0.4.0] - 2026-12-02
 
@@ -121,7 +124,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- Repository links in the published package point to `kodladev/uty`
+- Repository links in the published package point to `kodladev/utils`
 
 ## [0.2.1] - 2024-12-12
 
@@ -220,12 +223,13 @@ All notable changes to this project will be documented in this file.
 - Functions for converting collections to various data types
 - Customizable event emitter with listener management functions
 
-[unreleased]: https://github.com/kodladev/uty/compare/v0.3.1...HEAD
-[0.4.0]: https://github.com/kodladev/uty/compare/v0.3.1...v0.4.0
-[0.3.1]: https://github.com/kodladev/uty/compare/v0.3.0...v0.3.1
-[0.3.0]: https://github.com/kodladev/uty/compare/v0.2.3...v0.3.0
-[0.2.3]: https://github.com/kodladev/uty/compare/v0.2.2...v0.2.3
-[0.2.2]: https://github.com/kodladev/uty/compare/v0.2.1...v0.2.2
-[0.2.1]: https://github.com/kodladev/uty/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/kodladev/uty/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/kodladev/uty/releases/tag/v0.1.0
+[unreleased]: https://github.com/kodladev/utils/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/kodladev/utils/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/kodladev/utils/compare/v0.3.1...v0.4.0
+[0.3.1]: https://github.com/kodladev/utils/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/kodladev/utils/compare/v0.2.3...v0.3.0
+[0.2.3]: https://github.com/kodladev/utils/compare/v0.2.2...v0.2.3
+[0.2.2]: https://github.com/kodladev/utils/compare/v0.2.1...v0.2.2
+[0.2.1]: https://github.com/kodladev/utils/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/kodladev/utils/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/kodladev/utils/releases/tag/v0.1.0
