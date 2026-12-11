@@ -5,7 +5,7 @@ It converts the types or values of variables or constants.
 ## Import
 
 ```js
-import { toArray, toJson } from 'uty/to';
+import { toArray, toJson } from '@kodla/utils/to';
 ```
 
 ## Functions

@@ -16,7 +16,7 @@ In JavaScript, `null` is actually considered an `Object`. However, adjustments h
 ## Import
 
 ```js
-import { isArray, isEmpty } from 'uty/is';
+import { isArray, isEmpty } from '@kodla/utils/is';
 ```
 
 ## Functions
@@ -690,7 +690,7 @@ isNaN(' '); //=> false
 isNaN('NaN'); //=> false
 isNaN(undefined); //=> false
 isNaN({}); //=> false
-isNaN('uty'); //=> false
+isNaN('@kodla/utils'); //=> false
 ```
 
 > For example, returns `true` for `NaN`, `Number.NaN`, and `0 / 0`; `false` for other cases.
@@ -890,7 +890,7 @@ isPrimitive(123); //=> true
 ```
 
 ```js
-isPrimitive('uty'); //=> true
+isPrimitive('@kodla/utils'); //=> true
 ```
 
 ```js

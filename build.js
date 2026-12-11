@@ -21,7 +21,7 @@ async function types() {
     compilerOptions: {
       strict: true,
     },
-    // `.` is the package itself, `./is` is `uty/is`; each points at the source it exports.
+    // `.` is the package itself, `./is` is `@kodla/utils/is`; each points at the source it exports.
     modules: Object.fromEntries(
       subpaths.map(path => [
         pkg.name + path.slice(1),

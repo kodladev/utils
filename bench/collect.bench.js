@@ -25,7 +25,11 @@ const active = true;
 const size = 'md';
 
 describe('cls: a typical component call', () => {
-  bench('uty', () => cls('button', size, { active, disabled: false }, ['a', 'b']), options);
+  bench(
+    '@kodla/utils',
+    () => cls('button', size, { active, disabled: false }, ['a', 'b']),
+    options
+  );
   bench(
     'native',
     () => ['button', size, active && 'active', 'a', 'b'].filter(Boolean).join(' '),
@@ -34,17 +38,17 @@ describe('cls: a typical component call', () => {
 });
 
 describe('map: array of 5', () => {
-  bench('uty', () => map(n => n * 2, small), options);
+  bench('@kodla/utils', () => map(n => n * 2, small), options);
   bench('native', () => small.map(n => n * 2), options);
 });
 
 describe('map: array of 10,000', () => {
-  bench('uty', () => map(n => n * 2, big), options);
+  bench('@kodla/utils', () => map(n => n * 2, big), options);
   bench('native', () => big.map(n => n * 2), options);
 });
 
 describe('map: object of 100', () => {
-  bench('uty', () => map(n => n * 2, object), options);
+  bench('@kodla/utils', () => map(n => n * 2, object), options);
   bench(
     'native',
     () => Object.fromEntries(Object.entries(object).map(([k, v]) => [k, v * 2])),
@@ -53,12 +57,12 @@ describe('map: object of 100', () => {
 });
 
 describe('filter: array of 10,000', () => {
-  bench('uty', () => filter(n => n % 2 === 0, big), options);
+  bench('@kodla/utils', () => filter(n => n % 2 === 0, big), options);
   bench('native', () => big.filter(n => n % 2 === 0), options);
 });
 
 describe('filter: object of 100', () => {
-  bench('uty', () => filter(n => n % 2 === 0, object), options);
+  bench('@kodla/utils', () => filter(n => n % 2 === 0, object), options);
   bench(
     'native',
     () => Object.fromEntries(Object.entries(object).filter(([, v]) => v % 2 === 0)),
@@ -68,7 +72,7 @@ describe('filter: object of 100', () => {
 
 describe('each: array of 10,000', () => {
   bench(
-    'uty',
+    '@kodla/utils',
     () => {
       let total = 0;
       each(n => {
@@ -90,27 +94,27 @@ describe('each: array of 10,000', () => {
 });
 
 describe('reduce: array of 10,000', () => {
-  bench('uty', () => reduce((a, b) => a + b, 0, big), options);
+  bench('@kodla/utils', () => reduce((a, b) => a + b, 0, big), options);
   bench('native', () => big.reduce((a, b) => a + b, 0), options);
 });
 
 describe('some: predicate matching the first of 10,000', () => {
-  bench('uty', () => some(n => n === 0, big), options);
+  bench('@kodla/utils', () => some(n => n === 0, big), options);
   bench('native', () => big.some(n => n === 0), options);
 });
 
 describe('some: key and value in 1,000 records', () => {
-  bench('uty', () => some('name', 'name-999', records), options);
+  bench('@kodla/utils', () => some('name', 'name-999', records), options);
   bench('native', () => records.some(r => r.name === 'name-999'), options);
 });
 
 describe('unique: 10,000 distinct numbers', () => {
-  bench('uty', () => unique(big), options);
+  bench('@kodla/utils', () => unique(big), options);
   bench('native', () => [...new Set(big)], options);
 });
 
 describe('unique: 1,000 records by key', () => {
-  bench('uty', () => unique('id', records), options);
+  bench('@kodla/utils', () => unique('id', records), options);
   bench(
     'native',
     () => {
@@ -122,7 +126,7 @@ describe('unique: 1,000 records by key', () => {
 });
 
 describe('diff: 10,000 numbers against 1,000', () => {
-  bench('uty', () => diff(other, big), options);
+  bench('@kodla/utils', () => diff(other, big), options);
   bench(
     'native',
     () => {
@@ -134,7 +138,7 @@ describe('diff: 10,000 numbers against 1,000', () => {
 });
 
 describe('chunk: 10,000 numbers by 10', () => {
-  bench('uty', () => chunk(10, big), options);
+  bench('@kodla/utils', () => chunk(10, big), options);
   bench(
     'native',
     () => {
@@ -147,38 +151,38 @@ describe('chunk: 10,000 numbers by 10', () => {
 });
 
 describe('take: first 10 of 10,000', () => {
-  bench('uty', () => take(10, big), options);
+  bench('@kodla/utils', () => take(10, big), options);
   bench('native', () => big.slice(0, 10), options);
 });
 
 describe('takeUntil: stops at the 10th of 10,000', () => {
-  bench('uty', () => takeUntil(10, big), options);
+  bench('@kodla/utils', () => takeUntil(10, big), options);
   bench('native', () => big.slice(0, big.indexOf(10)), options);
 });
 
 describe('pluck: key from 1,000 records', () => {
-  bench('uty', () => pluck('name', records), options);
+  bench('@kodla/utils', () => pluck('name', records), options);
   bench('native', () => records.map(r => r.name), options);
 });
 
 describe('pluck: nested key from 1,000 records', () => {
-  bench('uty', () => pluck('detail.date', records), options);
+  bench('@kodla/utils', () => pluck('detail.date', records), options);
   bench('native', () => records.map(r => r.detail.date), options);
 });
 
 describe('pluck: wildcard over 100 records', () => {
   const list = { items: records.slice(0, 100) };
-  bench('uty', () => pluck('items.*.name', list), options);
+  bench('@kodla/utils', () => pluck('items.*.name', list), options);
   bench('native', () => list.items.map(r => r.name), options);
 });
 
 describe('merge: two small objects', () => {
-  bench('uty', () => merge(overrides, config), options);
+  bench('@kodla/utils', () => merge(overrides, config), options);
   bench('native', () => ({ ...config, ...overrides }), options);
 });
 
 describe('mergeDeep: nested objects', () => {
-  bench('uty', () => mergeDeep(overrides, config), options);
+  bench('@kodla/utils', () => mergeDeep(overrides, config), options);
   bench(
     'native',
     () => {
@@ -193,17 +197,17 @@ describe('mergeDeep: nested objects', () => {
 });
 
 describe('dot: nested key', () => {
-  bench('uty', () => dot('b.d.e', config), options);
+  bench('@kodla/utils', () => dot('b.d.e', config), options);
   bench('native', () => config?.b?.d?.e, options);
 });
 
 describe('last: array of 10,000', () => {
-  bench('uty', () => last(big), options);
+  bench('@kodla/utils', () => last(big), options);
   bench('native', () => big.at(-1), options);
 });
 
 describe('join: 5 items with a final glue', () => {
-  bench('uty', () => join(', ', ' and ', [1, 2, 3, 4, 5]), options);
+  bench('@kodla/utils', () => join(', ', ' and ', [1, 2, 3, 4, 5]), options);
   bench(
     'native',
     () => {
@@ -216,6 +220,6 @@ describe('join: 5 items with a final glue', () => {
 
 describe('flat: 1,000 pairs', () => {
   const pairs = records.map(r => [r.id, r.price]);
-  bench('uty', () => flat(pairs), options);
+  bench('@kodla/utils', () => flat(pairs), options);
   bench('native', () => pairs.flat(), options);
 });

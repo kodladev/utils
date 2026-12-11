@@ -5,7 +5,7 @@ Tools for easy string manipulation and formatting.
 ## Import
 
 ```js
-import { ucfirst, ucwords } from 'uty/string';
+import { ucfirst, ucwords } from '@kodla/utils/string';
 ```
 
 ## Functions

@@ -3,7 +3,7 @@ import { supplant, ucwords, validate, words } from '../src/string.js';
 import { options, sentence } from './data.js';
 
 describe('ucwords: a sentence', () => {
-  bench('uty', () => ucwords(sentence), options);
+  bench('@kodla/utils', () => ucwords(sentence), options);
   bench(
     'native',
     () =>
@@ -17,19 +17,23 @@ describe('ucwords: a sentence', () => {
 });
 
 describe('words: a sentence', () => {
-  bench('uty', () => words(sentence), options);
+  bench('@kodla/utils', () => words(sentence), options);
   bench('native', () => sentence.match(/\S+/g) || [], options);
 });
 
 describe('supplant: two placeholders', () => {
   const values = { user: { name: 'Ada' }, count: 3 };
-  bench('uty', () => supplant('Hello {user.name}, you have {count} messages', values), options);
+  bench(
+    '@kodla/utils',
+    () => supplant('Hello {user.name}, you have {count} messages', values),
+    options
+  );
   bench('native', () => `Hello ${values.user.name}, you have ${values.count} messages`, options);
 });
 
 describe('validate: a password', () => {
   const rules = { minimum: 8, lowercase: 2, uppercase: 1, special: 1, number: 2 };
-  bench('uty', () => validate('Password123!', rules), options);
+  bench('@kodla/utils', () => validate('Password123!', rules), options);
   bench(
     'native',
     () => {

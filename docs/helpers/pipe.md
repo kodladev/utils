@@ -5,7 +5,7 @@ It's a structure that connects functions by passing the output of one function a
 ## Import
 
 ```js
-import { pipe } from 'uty';
+import { pipe } from '@kodla/utils';
 ```
 
 ## Example Scenario
@@ -63,7 +63,7 @@ The following code is entirely composed of functions from the `collect` library,
 For example, to get the result in a single operation, the `arr` collection is written last, we have to perform the `filter` function inside the `map` function, and the sequence is written backwards as `reduce` -> `map` -> `filter`.
 
 ```js
-import { filter, map, reduce } from 'uty/collect';
+import { filter, map, reduce } from '@kodla/utils/collect';
 
 reduce(
   sum,
@@ -82,8 +82,8 @@ But there's a better way.
 To solve the above problem, we use the `pipe` method. We obtain the result in a single operation, and the `arr` constant is written first. We can write the `filter` and `map` functions separately and the sequence proceeds correctly as `filter` -> `map` -> `reduce`.
 
 ```js
-import { pipe } from 'uty';
-import { filter, map, reduce } from 'uty/collect';
+import { pipe } from '@kodla/utils';
+import { filter, map, reduce } from '@kodla/utils/collect';
 
 // prettier-ignore
 pipe(
@@ -98,8 +98,8 @@ pipe(
 This looks more readable and easier to use. You can use most functions with `pipe`. Each step must be a function or an array of functions; any other step throws a `TypeError`. As you continue to learn, things become even simpler;
 
 ```js
-import { pipe } from 'uty';
-import { divisible, add, sum } from 'uty/math';
+import { pipe } from '@kodla/utils';
+import { divisible, add, sum } from '@kodla/utils/math';
 
 // prettier-ignore
 pipe(
@@ -116,8 +116,8 @@ pipe(
 The usage of the above example with the expected result from an asynchronous process;
 
 ```js
-import { pipe } from 'uty';
-import { divisible, add, sum } from 'uty/math';
+import { pipe } from '@kodla/utils';
+import { divisible, add, sum } from '@kodla/utils/math';
 
 // prettier-ignore
 await pipe(
@@ -134,8 +134,8 @@ await pipe(
 If you need to use a pipe operation that contains the same logic multiple times, you can create a new function without specifying the collection.
 
 ```js
-import { pipe } from 'uty';
-import { divisible, add, sum } from 'uty/math';
+import { pipe } from '@kodla/utils';
+import { divisible, add, sum } from '@kodla/utils/math';
 
 // prettier-ignore
 const total = pipe(

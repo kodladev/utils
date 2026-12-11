@@ -5,7 +5,7 @@ Useful helpers for interacting with arrays and objects.
 ## Import
 
 ```js
-import { chunk, diff } from 'uty/collect';
+import { chunk, diff } from '@kodla/utils/collect';
 ```
 
 ## Functions

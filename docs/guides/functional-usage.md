@@ -99,7 +99,7 @@ These usage options not only allow you to discover the beauty of functional prog
 > If you use our `math` library for mathematical operations, you can perform these operations more easily.
 
 ```js
-import { add, divisible, sum } from 'uty/math';
+import { add, divisible, sum } from '@kodla/utils/math';
 
 const total = pipe(divisible(2), add(10), sum);
 

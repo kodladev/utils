@@ -5,7 +5,7 @@ Tools developed to facilitate mathematical operations.
 ## Import
 
 ```js
-import { avg, sum } from 'uty/math';
+import { avg, sum } from '@kodla/utils/math';
 ```
 
 ## Functions

@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- The package is now `@kodla/utils` (it was `uty`): install `@kodla/utils` and import from `@kodla/utils`, `@kodla/utils/collect` and so on; the functions are the same
+
 ## [0.4.0] - 2026-12-02
 
 ### Changed

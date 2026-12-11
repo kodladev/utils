@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kodladev/uty/refs/heads/main/.github/assets/logo-dark.svg">
-    <img alt="uty logo" src="https://raw.githubusercontent.com/kodladev/uty/refs/heads/main/.github/assets/logo.svg" width="80"/>
+    <img alt="@kodla/utils logo" src="https://raw.githubusercontent.com/kodladev/uty/refs/heads/main/.github/assets/logo.svg" width="80"/>
   </picture>
 </div>
 
@@ -14,7 +14,7 @@
 <div align="center">
 
 [![test](https://github.com/kodladev/uty/actions/workflows/test.yaml/badge.svg?branch=main)][TEST]
-&nbsp;[![npm](https://img.shields.io/npm/v/uty.svg)][PACKAGE]
+&nbsp;[![npm](https://img.shields.io/npm/v/@kodla/utils.svg)][PACKAGE]
 &nbsp;[![shaking](https://img.shields.io/badge/tree%20shakeable-blue?color=gray&logo=gumtree&logoColor=72ef36)][SIZE]
 
 </div>
@@ -22,15 +22,15 @@
 ## Install
 
 ```shell
-npm i uty
+npm i @kodla/utils
 ```
 
 ## Usage
 
 ```js
-import { pipe } from 'uty';
-import { filter, map } from 'uty/collect';
-import { sum } from 'uty/math';
+import { pipe } from '@kodla/utils';
+import { filter, map } from '@kodla/utils/collect';
+import { sum } from '@kodla/utils/math';
 
 const total = pipe(
   filter(n => n > 1),
@@ -54,7 +54,7 @@ await total(Promise.resolve([1, 2, 3])); //=> 10
 Provides functions to assess variable types, compare values, and gather information about the system environment.
 
 ```js
-import { isArrayLike, isEqual } from 'uty/is';
+import { isArrayLike, isEqual } from '@kodla/utils/is';
 
 isArrayLike('fruits'); //=> true
 
@@ -68,7 +68,7 @@ isEqual([1, 2, 3], [1, 2, 3, 4]); //=> false
 Helpers for working with arrays and objects, providing functions for data extraction and manipulation.
 
 ```js
-import { pluck } from 'uty/collect';
+import { pluck } from '@kodla/utils/collect';
 
 pluck('name', 'detail.date', [
   { name: 'Albert', detail: { date: 1879 } },
@@ -85,7 +85,7 @@ pluck('name', 'detail.date', [
 Efficient tools for a wide range of mathematical calculations designed to simplify number handling and analysis.
 
 ```js
-import { avg } from 'uty/math';
+import { avg } from '@kodla/utils/math';
 
 avg('pages', [
   { name: 'Les Miserables', pages: 176 },
@@ -101,7 +101,7 @@ avg('pages', [
 Utility functions for easy and efficient string manipulation and formatting.
 
 ```js
-import { ucfirst, ucwords } from 'uty/string';
+import { ucfirst, ucwords } from '@kodla/utils/string';
 
 ucfirst('uty is simple'); //=> Uty is simple
 ucwords('uty is simple'); //=> Uty Is Simple
@@ -114,7 +114,7 @@ ucwords('uty is simple'); //=> Uty Is Simple
 Converts data types and structures, making it easy to switch between arrays, objects, and other formats.
 
 ```js
-import { toArray } from 'uty/to';
+import { toArray } from '@kodla/utils/to';
 
 toArray({ first: 'Lionel', middle: 'Andrés', last: 'Messi' });
 //=> ['Lionel', 'Andrés', 'Messi']
@@ -127,8 +127,8 @@ toArray({ first: 'Lionel', middle: 'Andrés', last: 'Messi' });
 Commonly used utility functions that streamline coding patterns and reduce repetitive tasks.
 
 ```js
-import { pipe } from 'uty';
-import { divisible, add, sum } from 'uty/math';
+import { pipe } from '@kodla/utils';
+import { divisible, add, sum } from '@kodla/utils/math';
 
 const total = pipe(divisible(2), add(10), sum);
 
@@ -146,7 +146,7 @@ await total(Promise.resolve([6, 7, 8, 9, 10]));
 A simple, customizable event system for handling and emitting events.
 
 ```js
-import { event } from 'uty/event';
+import { event } from '@kodla/utils/event';
 
 const bus = event();
 
@@ -165,7 +165,7 @@ bus.emit('tick', 1);
 A set of consistent values used throughout the application to maintain clarity and reduce redundancy.
 
 ```js
-import { MAX_SAFE_INTEGER, RGX_WHITESPACE } from 'uty/define';
+import { MAX_SAFE_INTEGER, RGX_WHITESPACE } from '@kodla/utils/define';
 
 console.log(MAX_SAFE_INTEGER); //=> 9007199254740991
 console.log(RGX_WHITESPACE); //=> /^\s*$/
@@ -176,7 +176,7 @@ console.log(RGX_WHITESPACE); //=> /^\s*$/
 Advanced type-checking and utilities to ensure safe operations.
 
 ```ts
-import type { Include } from 'uty/type';
+import type { Include } from '@kodla/utils/type';
 
 function isArray<T>(value: T): value is Include<T, unknown[] | Readonly<unknown[]>> {
   return Array.isArray(value);
@@ -221,12 +221,12 @@ All notable changes to this project will be documented in the [changelog][CHANGE
     </picture>
   </a>
   <br/>
-  <sub>uty is part of Kodla's open source tools.</sub>
+  <sub>@kodla/utils is part of Kodla's open source tools.</sub>
 </div>
 
 [TEST]: https://github.com/kodladev/uty/actions/workflows/test.yaml
-[PACKAGE]: https://www.npmjs.com/package/uty
-[SIZE]: https://bundlephobia.com/package/uty
+[PACKAGE]: https://www.npmjs.com/package/@kodla/utils
+[SIZE]: https://bundlephobia.com/package/@kodla/utils
 [BENCHMARK]: https://github.com/kodladev/uty/tree/main/bench
 [LICENSE]: https://github.com/kodladev/uty/blob/main/LICENSE
 [CHANGELOG]: https://github.com/kodladev/uty/blob/main/CHANGELOG.md

@@ -12,7 +12,7 @@ const total = pipe(
 );
 
 describe('pipe: filter, map and sum over 5', () => {
-  bench('uty', () => total(small), options);
+  bench('@kodla/utils', () => total(small), options);
   bench(
     'native',
     () =>
@@ -25,7 +25,7 @@ describe('pipe: filter, map and sum over 5', () => {
 });
 
 describe('pipe: filter, map and sum over 10,000', () => {
-  bench('uty', () => total(big), options);
+  bench('@kodla/utils', () => total(big), options);
   bench(
     'native',
     () =>
@@ -48,7 +48,7 @@ describe('event: emit to 10 listeners', () => {
     bus.on('tick', listener);
     listeners.push(listener);
   }
-  bench('uty', () => bus.emit('tick', 1), options);
+  bench('@kodla/utils', () => bus.emit('tick', 1), options);
   bench(
     'native',
     () => {

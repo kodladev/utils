@@ -1,5 +1,5 @@
 {
-  "name": "uty",
+  "name": "@kodla/utils",
   "version": "0.4.0",
   "description": "JS helpers where the same pipe works on arrays, objects and Promises",
   "keywords": [
@@ -112,5 +112,8 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

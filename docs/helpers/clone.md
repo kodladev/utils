@@ -5,7 +5,7 @@ Creates a deep copy of a collection using a structured cloning algorithm.
 ## Import
 
 ```js
-import { clone } from 'uty';
+import { clone } from '@kodla/utils';
 ```
 
 ## Mutation
@@ -26,7 +26,7 @@ Every other function leaves its input untouched and returns a new value. To keep
 Example without using the `clone` function:
 
 ```js
-import { reverse } from 'uty/collect';
+import { reverse } from '@kodla/utils/collect';
 
 const data = [1, 2, 3];
 const reversed = reverse(data);
@@ -41,8 +41,8 @@ console.log(reversed);
 Example using the `clone` function:
 
 ```js
-import { reverse } from 'uty/collect';
-import { clone } from 'uty';
+import { reverse } from '@kodla/utils/collect';
+import { clone } from '@kodla/utils';
 
 const data = [1, 2, 3];
 const reversed = reverse(clone(data));

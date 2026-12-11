@@ -5,7 +5,7 @@ A small and customizable event listener.
 ## Import
 
 ```js
-import { on, emit, off } from 'uty/event';
+import { on, emit, off } from '@kodla/utils/event';
 ```
 
 ## Global Listeners
