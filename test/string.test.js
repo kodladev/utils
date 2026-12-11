@@ -145,7 +145,7 @@ describe('supplant', () => {
 
 describe('ucfirst', () => {
   it('ucfirst:text', () => {
-    expect(ucfirst('uty is simple')).toEqual('Uty is simple');
+    expect(ucfirst('kodla is simple')).toEqual('Kodla is simple');
   });
 
   it('ucfirst:locale', () => {
@@ -155,7 +155,7 @@ describe('ucfirst', () => {
 
 describe('ucwords', () => {
   it('ucwords:text', () => {
-    expect(ucwords('uty IS simple')).toEqual('Uty Is Simple');
+    expect(ucwords('kodla IS simple')).toEqual('Kodla Is Simple');
   });
 
   it('ucwords:locale', () => {

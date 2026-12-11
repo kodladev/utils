@@ -1,17 +1,17 @@
 # Benchmark
 
-uty next to other libraries: what the same pipe handles, how fast it is, and how large it is in a bundle.
+@kodla/utils next to other libraries: what the same pipe handles, how fast it is, and how large it is in a bundle.
 
 The pipe is the one from the main README: keep the numbers above one, double them, add them up. [`rivals.js`](./rivals.js) shows how it is written for each library.
 
 ## What the same pipe handles
 
-|                        | uty | remeda | radash | lodash | ramda | plain JavaScript |
-| ---------------------- | :-: | :----: | :----: | :----: | :---: | :--------------: |
-| an array               |  ✓  |   ✓    |   ✓    |   ✓    |   ✓   |        ✓         |
-| an object              |  ✓  |   –    |   –    |   ✓    |   –   |        –         |
-| a Promise of an array  |  ✓  |   –    |   –    |   –    |   –   |        –         |
-| a Promise of an object |  ✓  |   –    |   –    |   –    |   –   |        –         |
+|                        | @kodla/utils | remeda | radash | lodash | ramda | plain JavaScript |
+| ---------------------- | :----------: | :----: | :----: | :----: | :---: | :--------------: |
+| an array               |      ✓       |   ✓    |   ✓    |   ✓    |   ✓   |        ✓         |
+| an object              |      ✓       |   –    |   –    |   ✓    |   –   |        –         |
+| a Promise of an array  |      ✓       |   –    |   –    |   –    |   –   |        –         |
+| a Promise of an object |      ✓       |   –    |   –    |   –    |   –   |        –         |
 
 A dash is a thrown error, except for the two Promise rows of lodash and ramda, which answer `0` without one.
 
@@ -23,7 +23,7 @@ On Node 24 and Apple silicon.
 
 |                                      | 5 items | 10,000 items |
 | ------------------------------------ | ------: | -----------: |
-| **uty**                              |   90 ns |        96 µs |
+| **@kodla/utils**                     |   90 ns |        96 µs |
 | radash                               |   55 ns |       100 µs |
 | remeda                               |   93 ns |       110 µs |
 | lodash                               |   85 ns |       154 µs |
@@ -39,14 +39,14 @@ So no library is as fast as the loop you write in place, and the libraries are c
 
 What each library adds to an application for this pipe, minified and gzipped.
 
-|                                 |    Size |
-| ------------------------------- | ------: |
-| radash, select and sum          |  0.1 kB |
-| remeda, pipe, filter, map, sum  |  1.2 kB |
-| **uty, pipe, filter, map, sum** |  1.8 kB |
-| ramda, pipe, filter, map, sum   |  2.2 kB |
-| **uty, everything**             |  7.1 kB |
-| lodash, filter, map, sum        | 26.2 kB |
+|                                          |    Size |
+| ---------------------------------------- | ------: |
+| radash, select and sum                   |  0.1 kB |
+| remeda, pipe, filter, map, sum           |  1.2 kB |
+| **@kodla/utils, pipe, filter, map, sum** |  1.8 kB |
+| ramda, pipe, filter, map, sum            |  2.2 kB |
+| **@kodla/utils, everything**             |  7.1 kB |
+| lodash, filter, map, sum                 | 26.2 kB |
 
 The `lodash` package cannot be trimmed by a bundler, so any import brings all of it.
 
@@ -56,7 +56,7 @@ The `lodash` package cannot be trimmed by a bundler, so any import brings all of
 npm run bench:handles   # the first table; add -- --show to see each answer
 npm run bench:table     # the speed table
 npm run bench:size      # the size table
-npm run bench           # every uty function next to the plain JavaScript doing the same job
+npm run bench           # every @kodla/utils function next to the plain JavaScript doing the same job
 npm run bench:compare   # the current source against an earlier one
 ```
 

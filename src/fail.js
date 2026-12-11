@@ -20,5 +20,5 @@ import { isArray, isNull } from './is.js';
  */
 export function fail(name, value) {
   const type = isNull(value) ? 'null' : isArray(value) ? 'array' : typeof value;
-  throw new TypeError(`uty: ${name} cannot work with ${type}`);
+  throw new TypeError(`utils: ${name} cannot work with ${type}`);
 }

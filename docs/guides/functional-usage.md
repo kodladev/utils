@@ -125,14 +125,14 @@ Passing data a function cannot work with (`undefined`, `null`, a number where a 
 
 ```js
 map(x => x * 2, undefined);
-//=> TypeError: uty: map cannot work with undefined
+//=> TypeError: utils: map cannot work with undefined
 ```
 
 Inside a Promise chain, the same mistake becomes a rejected Promise.
 
 ```js
 await map(x => x * 2, Promise.resolve(null));
-//=> Rejects with TypeError: uty: map cannot work with null
+//=> Rejects with TypeError: utils: map cannot work with null
 ```
 
 > [!NOTE]

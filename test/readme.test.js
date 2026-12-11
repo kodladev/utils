@@ -48,8 +48,8 @@ describe('readme', () => {
   });
 
   it('string', () => {
-    expect(ucfirst('uty is simple')).toBe('Uty is simple');
-    expect(ucwords('uty is simple')).toBe('Uty Is Simple');
+    expect(ucfirst('kodla is simple')).toBe('Kodla is simple');
+    expect(ucwords('kodla is simple')).toBe('Kodla Is Simple');
   });
 
   it('to', () => {

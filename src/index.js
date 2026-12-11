@@ -36,7 +36,7 @@ function run(collect, fns) {
     const fn = fns[i];
     if (isFunction(fn)) collect = isPromise(collect) ? collect.then(fn) : fn(collect);
     else if (isArray(fn)) collect = pipe(collect, ...fn);
-    else throw new TypeError('uty: pipe expects functions as its steps');
+    else throw new TypeError('utils: pipe expects functions as its steps');
   }
   return collect;
 }

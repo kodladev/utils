@@ -85,13 +85,13 @@ describe('event', () => {
 
   it('event:global', () => {
     const calls = [];
-    const stop = on('uty:test', n => calls.push(n));
-    once('uty:test', n => calls.push(`once:${n}`));
-    emit('uty:test', 1);
-    emit('uty:test', 2);
+    const stop = on('utils:test', n => calls.push(n));
+    once('utils:test', n => calls.push(`once:${n}`));
+    emit('utils:test', 1);
+    emit('utils:test', 2);
     stop();
-    emit('uty:test', 3);
-    off('uty:test');
+    emit('utils:test', 3);
+    off('utils:test');
     expect(calls).toEqual([1, 'once:1', 2]);
   });
 });

@@ -17,11 +17,11 @@ const root = new URL('..', import.meta.url).pathname;
 /** What is measured: a label and the import an application would write. */
 const entries = [
   [
-    'uty: pipe, filter, map, sum',
+    'utils: pipe, filter, map, sum',
     `export { pipe } from './src/index.js'; export { filter, map } from './src/collect.js'; export { sum } from './src/math.js'`,
   ],
   [
-    'uty: everything',
+    'utils: everything',
     ['index', 'collect', 'define', 'event', 'is', 'math', 'string', 'to', 'type']
       .map(name => `export * from './src/${name}.js'`)
       .join(';'),

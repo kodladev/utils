@@ -1,7 +1,7 @@
 /**
   Benchmark Data
   --------------------------------------------------------------------------------------------------
-  Shared inputs for the benchmarks. Every case measures a uty function next to the plain
+  Shared inputs for the benchmarks. Every case measures a @kodla/utils function next to the plain
   JavaScript that does the same job, so the numbers show the cost of the abstraction.
   --------------------------------------------------------------------------------------------------
 */

@@ -125,33 +125,33 @@ describe('rule: data that cannot be processed throws', () => {
   for (const [name, call] of Object.entries(withData)) {
     it(`${name}:undefined`, () => {
       expect(() => call(undefined)).toThrow(TypeError);
-      expect(() => call(undefined)).toThrow(/^uty: \w+ cannot work with undefined$/);
+      expect(() => call(undefined)).toThrow(/^utils: \w+ cannot work with undefined$/);
     });
 
     it(`${name}:null`, () => {
-      expect(() => call(null)).toThrow(/^uty: \w+ cannot work with null$/);
+      expect(() => call(null)).toThrow(/^utils: \w+ cannot work with null$/);
     });
   }
 
   it('wrong:kind', () => {
-    expect(() => map(fn, 5)).toThrow('uty: map cannot work with number');
-    expect(() => keys([1])).toThrow('uty: keys cannot work with array');
-    expect(() => reverse({})).toThrow('uty: reverse cannot work with object');
-    expect(() => lower(5, 5)).toThrow('uty: lower cannot work with number');
+    expect(() => map(fn, 5)).toThrow('utils: map cannot work with number');
+    expect(() => keys([1])).toThrow('utils: keys cannot work with array');
+    expect(() => reverse({})).toThrow('utils: reverse cannot work with object');
+    expect(() => lower(5, 5)).toThrow('utils: lower cannot work with number');
   });
 
   it('pipe', () => {
     expect(() => pipe(undefined, filter(fn), map(fn))).toThrow(
-      'uty: filter cannot work with undefined'
+      'utils: filter cannot work with undefined'
     );
   });
 
   it('promise', async () => {
     await expect(map(fn, Promise.resolve(undefined))).rejects.toThrow(
-      'uty: map cannot work with undefined'
+      'utils: map cannot work with undefined'
     );
     await expect(pipe(Promise.resolve(null), filter(fn))).rejects.toThrow(
-      'uty: filter cannot work with null'
+      'utils: filter cannot work with null'
     );
   });
 });

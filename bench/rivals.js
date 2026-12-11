@@ -22,7 +22,7 @@ const add = (total, number) => total + number;
 
 /** Keep, change, add up: one function per library, all with the same arguments. */
 export const rivals = {
-  uty: (data, keep, change) => pipe(data, filter(keep), map(change), sum),
+  '@kodla/utils': (data, keep, change) => pipe(data, filter(keep), map(change), sum),
   remeda: (data, keep, change) =>
     remeda.pipe(data, remeda.filter(keep), remeda.map(change), remeda.sum()),
   // radash filters and maps in one call

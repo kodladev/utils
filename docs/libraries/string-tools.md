@@ -150,8 +150,8 @@ Converts the first character of a string to uppercase and leaves the rest as it 
 **Example**
 
 ```js
-ucfirst('uty is simple');
-//=> 'Uty is simple'
+ucfirst('kodla is simple');
+//=> 'Kodla is simple'
 ```
 
 ```js
@@ -168,13 +168,13 @@ Converts the first character of every word to uppercase and the rest to lowercas
 **Example**
 
 ```js
-ucwords('uty is simple');
-//=> 'Uty Is Simple'
+ucwords('kodla is simple');
+//=> 'Kodla Is Simple'
 ```
 
 ```js
 ucwords('UTY IS simple');
-//=> 'Uty Is Simple'
+//=> 'Kodla Is Simple'
 ```
 
 ```js

@@ -56,7 +56,7 @@ export function apply(fn, collect) {
 export function chunk(length, collect) {
   if (arguments.length < 2) return collect => chunk(length, collect);
   if (isPromise(collect)) return collect.then(c => chunk(length, c));
-  if (!(length > 0)) throw new RangeError('uty: chunk needs a length above zero');
+  if (!(length > 0)) throw new RangeError('utils: chunk needs a length above zero');
 
   const chunks = [];
   if (isArray(collect)) {

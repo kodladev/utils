@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kodladev/uty/refs/heads/main/.github/assets/logo-dark.svg">
-    <img alt="@kodla/utils logo" src="https://raw.githubusercontent.com/kodladev/uty/refs/heads/main/.github/assets/logo.svg" width="80"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kodladev/utils/refs/heads/main/.github/assets/logo-dark.svg">
+    <img alt="@kodla/utils logo" src="https://raw.githubusercontent.com/kodladev/utils/refs/heads/main/.github/assets/logo.svg" width="80"/>
   </picture>
 </div>
 
@@ -13,7 +13,7 @@
 
 <div align="center">
 
-[![test](https://github.com/kodladev/uty/actions/workflows/test.yaml/badge.svg?branch=main)][TEST]
+[![test](https://github.com/kodladev/utils/actions/workflows/test.yaml/badge.svg?branch=main)][TEST]
 &nbsp;[![npm](https://img.shields.io/npm/v/@kodla/utils.svg)][PACKAGE]
 &nbsp;[![shaking](https://img.shields.io/badge/tree%20shakeable-blue?color=gray&logo=gumtree&logoColor=72ef36)][SIZE]
 
@@ -61,7 +61,7 @@ isArrayLike('fruits'); //=> true
 isEqual([1, 2, 3], [1, 2, 3, 4]); //=> false
 ```
 
-[`more 'is' examples`](https://github.com/kodladev/uty/blob/main/docs/libraries/type-and-value-checks.md)
+[`more 'is' examples`](https://github.com/kodladev/utils/blob/main/docs/libraries/type-and-value-checks.md)
 
 ### 🔹 Collection Interactions
 
@@ -78,7 +78,7 @@ pluck('name', 'detail.date', [
 //=> {1879: 'Albert', 1643: 'Isaac'}
 ```
 
-[`more 'collect' examples`](https://github.com/kodladev/uty/blob/main/docs/libraries/collection-interactions.md)
+[`more 'collect' examples`](https://github.com/kodladev/utils/blob/main/docs/libraries/collection-interactions.md)
 
 ### 🔹 Mathematical Operations
 
@@ -94,7 +94,7 @@ avg('pages', [
 //=> 636
 ```
 
-[`more 'math' examples`](https://github.com/kodladev/uty/blob/main/docs/libraries/mathematical-operations.md)
+[`more 'math' examples`](https://github.com/kodladev/utils/blob/main/docs/libraries/mathematical-operations.md)
 
 ### 🔹 String Tools
 
@@ -103,11 +103,11 @@ Utility functions for easy and efficient string manipulation and formatting.
 ```js
 import { ucfirst, ucwords } from '@kodla/utils/string';
 
-ucfirst('uty is simple'); //=> Uty is simple
-ucwords('uty is simple'); //=> Uty Is Simple
+ucfirst('kodla is simple'); //=> Kodla is simple
+ucwords('kodla is simple'); //=> Kodla Is Simple
 ```
 
-[`more 'string' examples`](https://github.com/kodladev/uty/blob/main/docs/libraries/string-tools.md)
+[`more 'string' examples`](https://github.com/kodladev/utils/blob/main/docs/libraries/string-tools.md)
 
 ### 🔹 Data Transformation
 
@@ -120,7 +120,7 @@ toArray({ first: 'Lionel', middle: 'Andrés', last: 'Messi' });
 //=> ['Lionel', 'Andrés', 'Messi']
 ```
 
-[`more 'to' examples`](https://github.com/kodladev/uty/blob/main/docs/libraries/data-transformation.md)
+[`more 'to' examples`](https://github.com/kodladev/utils/blob/main/docs/libraries/data-transformation.md)
 
 ### 🔹 Helpers
 
@@ -139,7 +139,7 @@ await total(Promise.resolve([6, 7, 8, 9, 10]));
 //=> 54
 ```
 
-[`more helpers`](https://github.com/kodladev/uty/tree/main/docs/helpers)
+[`more helpers`](https://github.com/kodladev/utils/tree/main/docs/helpers)
 
 ### 🔹 Event Listeners
 
@@ -158,7 +158,7 @@ bus.emit('tick', 1);
 //=> 1
 ```
 
-[`more 'event' examples`](https://github.com/kodladev/uty/blob/main/docs/libraries/event-listeners.md)
+[`more 'event' examples`](https://github.com/kodladev/utils/blob/main/docs/libraries/event-listeners.md)
 
 ### 🔹 Define Hub
 
@@ -216,18 +216,18 @@ All notable changes to this project will be documented in the [changelog][CHANGE
 <div align="center">
   <a href="https://kodla.net">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kodladev/uty/refs/heads/main/.github/assets/kodla-dark.svg">
-      <img alt="Kodla" src="https://raw.githubusercontent.com/kodladev/uty/refs/heads/main/.github/assets/kodla.svg" width="110"/>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kodladev/utils/refs/heads/main/.github/assets/kodla-dark.svg">
+      <img alt="Kodla" src="https://raw.githubusercontent.com/kodladev/utils/refs/heads/main/.github/assets/kodla.svg" width="110"/>
     </picture>
   </a>
   <br/>
   <sub>@kodla/utils is part of Kodla's open source tools.</sub>
 </div>
 
-[TEST]: https://github.com/kodladev/uty/actions/workflows/test.yaml
+[TEST]: https://github.com/kodladev/utils/actions/workflows/test.yaml
 [PACKAGE]: https://www.npmjs.com/package/@kodla/utils
 [SIZE]: https://bundlephobia.com/package/@kodla/utils
-[BENCHMARK]: https://github.com/kodladev/uty/tree/main/bench
-[LICENSE]: https://github.com/kodladev/uty/blob/main/LICENSE
-[CHANGELOG]: https://github.com/kodladev/uty/blob/main/CHANGELOG.md
-[DOCUMENTATION]: https://github.com/kodladev/uty/tree/main/docs
+[BENCHMARK]: https://github.com/kodladev/utils/tree/main/bench
+[LICENSE]: https://github.com/kodladev/utils/blob/main/LICENSE
+[CHANGELOG]: https://github.com/kodladev/utils/blob/main/CHANGELOG.md
+[DOCUMENTATION]: https://github.com/kodladev/utils/tree/main/docs
