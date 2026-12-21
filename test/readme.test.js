@@ -5,6 +5,7 @@ import { event } from '../src/event.js';
 import { pipe } from '../src/index.js';
 import { isArrayLike, isEqual } from '../src/is.js';
 import { add, avg, divisible, sum } from '../src/math.js';
+import { validate } from '../src/schema.js';
 import { ucfirst, ucwords } from '../src/string.js';
 import { toArray } from '../src/to.js';
 
@@ -27,6 +28,20 @@ describe('readme', () => {
   it('is', () => {
     expect(isArrayLike('fruits')).toBe(true);
     expect(isEqual([1, 2, 3], [1, 2, 3, 4])).toBe(false);
+  });
+
+  it('schema', () => {
+    const schema = {
+      type: 'object',
+      required: ['name'],
+      properties: { name: { type: 'string' }, age: { type: 'integer', minimum: 0 } },
+    };
+
+    expect(validate(schema, { name: 'Ada', age: 36 })).toEqual([]);
+    expect(validate(schema, { age: -1 })).toEqual([
+      { path: ['name'], message: 'is required' },
+      { path: ['age'], message: 'must be ≥ 0' },
+    ]);
   });
 
   it('collect', () => {

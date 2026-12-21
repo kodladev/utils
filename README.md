@@ -122,6 +122,28 @@ toArray({ first: 'Lionel', middle: 'Andrés', last: 'Messi' });
 
 [`more 'to' examples`](https://github.com/kodladev/utils/blob/main/docs/libraries/data-transformation.md)
 
+### 🔹 Schema Validation
+
+Checks a value against a JSON Schema and tells you what does not fit, without `eval`.
+
+```js
+import { validate } from '@kodla/utils/schema';
+
+const schema = {
+  type: 'object',
+  required: ['name'],
+  properties: { name: { type: 'string' }, age: { type: 'integer', minimum: 0 } },
+};
+
+validate(schema, { name: 'Ada', age: 36 });
+//=> []
+
+validate(schema, { age: -1 });
+//=> [{ path: ['name'], message: 'is required' }, { path: ['age'], message: 'must be ≥ 0' }]
+```
+
+[`more 'schema' examples`](https://github.com/kodladev/utils/blob/main/docs/libraries/schema-validation.md)
+
 ### 🔹 Helpers
 
 Commonly used utility functions that streamline coding patterns and reduce repetitive tasks.

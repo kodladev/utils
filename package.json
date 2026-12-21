@@ -58,6 +58,10 @@
       "types": "./type/index.d.ts",
       "default": "./src/math.js"
     },
+    "./schema": {
+      "types": "./type/index.d.ts",
+      "default": "./src/schema.js"
+    },
     "./string": {
       "types": "./type/index.d.ts",
       "default": "./src/string.js"

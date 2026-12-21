@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- `@kodla/utils/schema`: `validate` checks a value against a schema written in a subset of JSON Schema and returns what does not fit, without compiling the schema into code, so it runs under a strict Content Security Policy; `formatPath` writes an error's path as text
+
 ## [0.5.0] - 2026-12-11
 
 ### Changed
