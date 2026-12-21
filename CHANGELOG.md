@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-21
+
 ### Added
 
 - `@kodla/utils/schema`: `validate` checks a value against a schema written in a subset of JSON Schema and returns what does not fit, without compiling the schema into code, so it runs under a strict Content Security Policy; `formatPath` writes an error's path as text
@@ -227,7 +229,8 @@ All notable changes to this project will be documented in this file.
 - Functions for converting collections to various data types
 - Customizable event emitter with listener management functions
 
-[unreleased]: https://github.com/kodladev/utils/compare/v0.5.0...HEAD
+[unreleased]: https://github.com/kodladev/utils/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/kodladev/utils/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/kodladev/utils/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/kodladev/utils/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/kodladev/utils/compare/v0.3.0...v0.3.1

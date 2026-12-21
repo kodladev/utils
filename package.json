@@ -1,6 +1,6 @@
 {
   "name": "@kodla/utils",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "JS helpers where the same pipe works on arrays, objects and Promises",
   "keywords": [
     "js",
